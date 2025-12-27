@@ -1,6 +1,6 @@
 "use client"
 
-import type React from "react"
+import React, {useTransition} from "react"
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
@@ -20,21 +20,25 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
   const [status, setStatus] = useState<EnrollmentStatus>("COMPLETED")
   const [amount, setAmount] = useState("")
 
-  const [error, setError] = useState("")
-  const router = useRouter()
+  const [error, setError] = useState("");
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setError("")
+
+    if (isPending) {
+      return;
+    }
 
     if (!selectedClientId || !course || !startDate || !endDate || !amount) {
       setError("Todos los campos marcados con * son obligatorios.")
       return
     }
 
-
-    try {
-      addEnrollment({
+    startTransition(async ()=> {
+      const response = await addEnrollment({
         clientId: selectedClientId,
         course,
         startDate,
@@ -44,10 +48,13 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
         paymentStatus: "PAID",
         amountPaid: 0,
       })
+      if (!response) {
+        setError("Error al agregar la inscripcion")
+        return;
+      }
+
       router.push("/dashboard/clients")
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Algo ha sucedido al crear la suscripcion.")
-    }
+    })
   }
 
   return (
