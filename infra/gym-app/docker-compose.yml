@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: levely_postgres
+    restart: unless-stopped
+    ports:
+      - "5555:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: levely_business
+    volumes:
+      - postgres_gym_app_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_gym_app_data:
