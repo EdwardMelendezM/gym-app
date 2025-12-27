@@ -19,6 +19,7 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
   const [endDate, setEndDate] = useState("")
   const [status, setStatus] = useState<EnrollmentStatus>("COMPLETED")
   const [amount, setAmount] = useState("")
+
   const [error, setError] = useState("")
   const router = useRouter()
 
@@ -27,7 +28,7 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
     setError("")
 
     if (!selectedClientId || !course || !startDate || !endDate || !amount) {
-      setError("All fields are required")
+      setError("Todos los campos marcados con * son obligatorios.")
       return
     }
 
@@ -45,7 +46,7 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
       })
       router.push("/dashboard/clients")
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create enrollment")
+      setError(err instanceof Error ? err.message : "Algo ha sucedido al crear la suscripcion.")
     }
   }
 
@@ -53,7 +54,7 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
         <label htmlFor="client" className="block text-sm font-medium text-foreground mb-2">
-          Select Client *
+          Seleccionar cliente *
         </label>
         <select
           id="client"
@@ -72,7 +73,7 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
 
       <div>
         <label htmlFor="course" className="block text-sm font-medium text-foreground mb-2">
-          Course Name *
+          Nombre del curso *
         </label>
         <input
           id="course"
@@ -87,7 +88,7 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label htmlFor="startDate" className="block text-sm font-medium text-foreground mb-2">
-            Start Date *
+            Fecha inicio *
           </label>
           <input
             id="startDate"
@@ -99,7 +100,7 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
         </div>
         <div>
           <label htmlFor="endDate" className="block text-sm font-medium text-foreground mb-2">
-            End Date *
+            Fecha final *
           </label>
           <input
             id="endDate"
@@ -114,7 +115,7 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label htmlFor="amount" className="block text-sm font-medium text-foreground mb-2">
-            Enrollment Amount *
+            Monto de inscripcion *
           </label>
           <input
             id="amount"
@@ -129,7 +130,7 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
         </div>
         <div>
           <label htmlFor="status" className="block text-sm font-medium text-foreground mb-2">
-            Status
+            Estatus
           </label>
           <select
             id="status"
@@ -151,13 +152,13 @@ export function EnrollmentForm({clients}:EnrollmentFormProps) {
           type="submit"
           className="flex-1 py-2 px-4 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-opacity"
         >
-          Create Enrollment
+          Agregar inscripcion
         </button>
         <Link
           href="/dashboard/clients"
           className="flex-1 py-2 px-4 bg-secondary text-secondary-foreground font-semibold rounded-lg hover:opacity-80 transition-opacity text-center"
         >
-          Cancel
+          Cancelar
         </Link>
       </div>
     </form>

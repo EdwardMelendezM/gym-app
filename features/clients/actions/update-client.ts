@@ -1,3 +1,5 @@
+"use server";
+
 import {prisma} from "@/lib/prisma";
 import {Client} from "@prisma/client"
 

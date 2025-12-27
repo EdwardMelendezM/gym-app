@@ -35,20 +35,20 @@ export function AttendanceHistoryScreen({attendancesRecord: records,clients}: At
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Attendance History</h1>
-            <p className="text-muted-foreground mt-2">View all recorded attendance</p>
+            <h1 className="text-3xl font-bold text-foreground">Historial de asistencia</h1>
+            <p className="text-muted-foreground mt-2">Ver todos los registros de asistencia</p>
           </div>
           <Link
             href="/dashboard/attendance"
             className="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity"
           >
-            + Record Attendance
+            + Asistencia
           </Link>
         </div>
 
         <div className="bg-card border border-border rounded-lg p-6 mb-6">
           <label htmlFor="client-filter" className="block text-sm font-medium text-foreground mb-2">
-            Filter by Client
+            Filtro por cliente
           </label>
           <select
             id="client-filter"
@@ -56,7 +56,7 @@ export function AttendanceHistoryScreen({attendancesRecord: records,clients}: At
             onChange={(e) => setSelectedClientId(e.target.value)}
             className="w-full max-w-xs px-4 py-2 border border-input rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
           >
-            <option value="all">All Clients</option>
+            <option value="all">Todos los clientes</option>
             {clients.map((client) => (
               <option key={client.id} value={client.id}>
                 {client.name}
@@ -67,13 +67,13 @@ export function AttendanceHistoryScreen({attendancesRecord: records,clients}: At
 
         {loading ? (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">Loading...</p>
+            <p className="text-muted-foreground">Cargando...</p>
           </div>
         ) : sortedRecords.length === 0 ? (
           <div className="bg-card border border-border rounded-lg p-12 text-center">
-            <p className="text-muted-foreground mb-4">No attendance records found</p>
+            <p className="text-muted-foreground mb-4">No se encontro registros de asistencia</p>
             <Link href="/dashboard/attendance" className="text-primary font-medium hover:underline">
-              Record attendance
+              Asistenciar a un cliente
             </Link>
           </div>
         ) : (
@@ -81,16 +81,18 @@ export function AttendanceHistoryScreen({attendancesRecord: records,clients}: At
             <table className="w-full">
               <thead className="bg-secondary border-b border-border">
               <tr>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Client</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Course</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Date</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Status</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Notes</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">#</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Cliente</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Curso</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Fecha</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Estado</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-foreground">Notas</th>
               </tr>
               </thead>
               <tbody className="divide-y divide-border">
-              {sortedRecords.map((record) => (
+              {sortedRecords.map((record, index) => (
                 <tr key={record.id} className="hover:bg-secondary/50 transition-colors">
+                  <td className="px-6 py-4 text-foreground font-medium">{index + 1}</td>
                   <td className="px-6 py-4 text-foreground font-medium">{record.clientName}</td>
                   <td className="px-6 py-4 text-foreground">{record.course}</td>
                   <td className="px-6 py-4 text-foreground">{new Date(record.date).toLocaleDateString()}</td>

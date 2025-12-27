@@ -15,10 +15,10 @@ export default function NavBar({user}: NavbarProps) {
   const pathname = usePathname()
 
   const navItems = [
-    { href: "/dashboard/clients", label: "Clients" },
-    { href: "/dashboard/attendance", label: "Attendance" },
-    { href: "/dashboard/attendance/history", label: "History" },
-    { href: "/dashboard/enrollments/payments", label: "Payments" },
+    { href: "/dashboard/clients", label: "Clientes" },
+    { href: "/dashboard/attendance", label: "Asistencia" },
+    { href: "/dashboard/attendance/history", label: "Historico" },
+    { href: "/dashboard/enrollments/payments", label: "Pagos" },
   ]
 
   const handleLogout = async () => {

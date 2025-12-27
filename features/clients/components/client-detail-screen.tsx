@@ -6,6 +6,7 @@ import Link from "next/link"
 import {Client} from "@prisma/client"
 import {useRouter} from "next/navigation";
 import {updateClient} from "@/features/clients/actions/update-client";
+import {alertService} from "@/lib/alert-service";
 
 interface ClientDetailScreenProps {
   client: Client
@@ -46,6 +47,7 @@ export default function ClientDetailScreen({client}: ClientDetailScreenProps) {
         setError("No se pudo guardar el cliente")
         return
       }
+      alertService.toastSuccess(`Cliente ${client.name} actualizado`);
       setIsEditing(false)
       router.refresh();
     })
@@ -55,9 +57,9 @@ export default function ClientDetailScreen({client}: ClientDetailScreenProps) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <p className="text-muted-foreground mb-4">Client not found</p>
+          <p className="text-muted-foreground mb-4">Cliente no encontrado</p>
           <Link href="/dashboard/clients" className="text-primary font-medium hover:underline">
-            Back to Clients
+            Regresar a Clientes
           </Link>
         </div>
       </div>
@@ -69,7 +71,7 @@ export default function ClientDetailScreen({client}: ClientDetailScreenProps) {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <Link href="/dashboard/clients" className="text-primary font-medium hover:underline">
-            ← Back to Clients
+            ← Regresar a Clientes
           </Link>
         </div>
 
@@ -86,7 +88,7 @@ export default function ClientDetailScreen({client}: ClientDetailScreenProps) {
                 onClick={() => setIsEditing(true)}
                 className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity"
               >
-                Edit
+                Editar
               </button>
             )}
           </div>
@@ -95,7 +97,7 @@ export default function ClientDetailScreen({client}: ClientDetailScreenProps) {
             <form onSubmit={handleUpdate} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                  Full Name
+                  Nombre completo
                 </label>
                 <input
                   id="name"
@@ -108,7 +110,7 @@ export default function ClientDetailScreen({client}: ClientDetailScreenProps) {
 
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                  Email Address
+                  Correo
                 </label>
                 <input
                   id="email"
@@ -121,7 +123,7 @@ export default function ClientDetailScreen({client}: ClientDetailScreenProps) {
 
               <div>
                 <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-                  Phone Number
+                  Celular
                 </label>
                 <input
                   id="phone"
@@ -139,29 +141,29 @@ export default function ClientDetailScreen({client}: ClientDetailScreenProps) {
                   type="submit"
                   className="flex-1 py-2 px-4 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-opacity"
                 >
-                  Save Changes
+                  Guardar cambios
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
                   className="flex-1 py-2 px-4 bg-secondary text-secondary-foreground font-semibold rounded-lg hover:opacity-80 transition-opacity"
                 >
-                  Cancel
+                  Cancelar
                 </button>
               </div>
             </form>
           ) : (
             <div className="space-y-4">
               <div className="border-b border-border pb-4">
-                <p className="text-sm text-muted-foreground">Email Address</p>
+                <p className="text-sm text-muted-foreground">Correo</p>
                 <p className="text-foreground font-medium">{client.email}</p>
               </div>
               <div className="border-b border-border pb-4">
-                <p className="text-sm text-muted-foreground">Phone Number</p>
+                <p className="text-sm text-muted-foreground">Celular</p>
                 <p className="text-foreground font-medium">{client.phone}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Client ID</p>
+                <p className="text-sm text-muted-foreground">Cliente ID</p>
                 <p className="text-foreground font-mono text-sm">{client.id}</p>
               </div>
             </div>
@@ -169,10 +171,10 @@ export default function ClientDetailScreen({client}: ClientDetailScreenProps) {
 
           <div className="mt-8 pt-6 border-t border-border">
             <Link
-              href={`/app/(admin)/dashboard/enrollments/new?clientId=${client.id}`}
+              href={`/dashboard/enrollments/new?clientId=${client.id}`}
               className="inline-block px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity"
             >
-              + Create Enrollment
+              + Agregar Inscripción
             </Link>
           </div>
         </div>

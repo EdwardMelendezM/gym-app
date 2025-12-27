@@ -21,7 +21,7 @@ export function PaymentsScreen({enrollments}: PaymentScreenProps) {
     setSuccess("")
 
     if (!paymentAmount || Number.parseFloat(paymentAmount) <= 0) {
-      setError("Please enter a valid payment amount")
+      setError("Por favor, ingrese un monto de pago válido")
       return
     }
 
@@ -55,21 +55,21 @@ export function PaymentsScreen({enrollments}: PaymentScreenProps) {
     <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground">Payment Management</h1>
-          <p className="text-muted-foreground mt-2">Track and record enrollment payments</p>
+          <h1 className="text-3xl font-bold text-foreground">Pagos</h1>
+          <p className="text-muted-foreground mt-2">Registro de pagos</p>
         </div>
 
         {success && <div className="mb-6 p-4 bg-green-100 text-green-800 rounded-lg">{success}</div>}
 
         {loading ? (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">Loading...</p>
+            <p className="text-muted-foreground">Cargando...</p>
           </div>
         ) : enrollments.length === 0 ? (
           <div className="bg-card border border-border rounded-lg p-12 text-center">
             <p className="text-muted-foreground mb-4">All enrollments are paid up</p>
             <Link href="/(admin)/dashboard/enrollments/new" className="text-primary font-medium hover:underline">
-              Create a new enrollment
+              Nueva inscripción
             </Link>
           </div>
         ) : (
@@ -86,15 +86,15 @@ export function PaymentsScreen({enrollments}: PaymentScreenProps) {
 
                 <div className="grid grid-cols-3 gap-4 mb-6">
                   <div>
-                    <p className="text-sm text-muted-foreground">Total Amount</p>
+                    <p className="text-sm text-muted-foreground">Total monto</p>
                     <p className="text-xl font-semibold text-foreground">${enrollment.amount.toFixed(2)}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Amount Paid</p>
+                    <p className="text-sm text-muted-foreground">Monto pagado</p>
                     <p className="text-xl font-semibold text-green-600">${enrollment.amountPaid.toFixed(2)}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Balance</p>
+                    <p className="text-sm text-muted-foreground">Debe</p>
                     <p className="text-xl font-semibold text-red-600">
                       ${getRemainingBalance(enrollment).toFixed(2)}
                     </p>

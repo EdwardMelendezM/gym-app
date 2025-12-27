@@ -9,13 +9,13 @@ export default async function NewEnrollmentPage() {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <Link href="/dashboard/clients" className="text-primary font-medium hover:underline">
-            ← Back to Clients
+            ← Regresar a Clientes
           </Link>
         </div>
 
         <div className="bg-card border border-border rounded-lg p-8">
-          <h1 className="text-2xl font-bold text-foreground mb-2">Create New Enrollment</h1>
-          <p className="text-muted-foreground mb-6">Enroll a client in a course</p>
+          <h1 className="text-2xl font-bold text-foreground mb-2">Agregar nueva suscripcion</h1>
+          <p className="text-muted-foreground mb-6">Inscribir a un cliente en un curso</p>
 
           <EnrollmentForm clients={clients}/>
         </div>

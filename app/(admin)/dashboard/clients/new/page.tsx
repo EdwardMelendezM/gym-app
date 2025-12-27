@@ -21,7 +21,7 @@ export default function NewClientPage() {
     setError("")
 
     if (!name || !email || !phone) {
-      setError("All fields are required")
+      setError("Todos los campos marcados con * son obligatorios.")
       return
     }
 
@@ -46,7 +46,7 @@ export default function NewClientPage() {
       router.push("/dashboard/clients");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create client")
+      setError(err instanceof Error ? err.message : "Error al crear el cliente.")
     }
   }
 
@@ -56,18 +56,18 @@ export default function NewClientPage() {
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
             <Link href="/dashboard/clients" className="text-primary font-medium hover:underline">
-              ← Back to Clients
+              ← Regresar a Clientes
             </Link>
           </div>
 
           <div className="bg-card border border-border rounded-lg p-8">
-            <h1 className="text-2xl font-bold text-foreground mb-2">Create New Client</h1>
-            <p className="text-muted-foreground mb-6">Add a new client to your database</p>
+            <h1 className="text-2xl font-bold text-foreground mb-2">Agregar cliente</h1>
+            <p className="text-muted-foreground mb-6">Agregar un nuevo cliente</p>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                  Full Name *
+                  Nombre completo *
                 </label>
                 <input
                   id="name"
@@ -81,7 +81,7 @@ export default function NewClientPage() {
 
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                  Email Address *
+                  Correo *
                 </label>
                 <input
                   id="email"
@@ -95,7 +95,7 @@ export default function NewClientPage() {
 
               <div>
                 <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-                  Phone Number *
+                  Celular *
                 </label>
                 <input
                   id="phone"
@@ -114,13 +114,13 @@ export default function NewClientPage() {
                   type="submit"
                   className="flex-1 py-2 px-4 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-opacity"
                 >
-                  Create Client
+                  Agragar cliente
                 </button>
                 <Link
                   href="/dashboard/clients"
                   className="flex-1 py-2 px-4 bg-secondary text-secondary-foreground font-semibold rounded-lg hover:opacity-80 transition-opacity text-center"
                 >
-                  Cancel
+                  Cancelar
                 </Link>
               </div>
             </form>
